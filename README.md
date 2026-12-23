@@ -74,6 +74,8 @@ A PS/2 keyboard cannot connect directly to the PMOD:
 
 Use a bidirectional level shifter of the BSS138 MOSFET type for the clock and data lines. Connect its high side to the keyboard and its 5 V supply, and its low side to the PMOD and its 3.3 V pin. A one-way buffer does not work, because the keyboard and the host both pull the lines low.
 
+The [pmod](pmod/) directory has a board design that does this. It has two PS/2 sockets, the level shifters, a 5 V input and a serial header, with production files for JLCPCB.
+
 The terminal only listens to the keyboard. It sends no commands, so the Caps Lock light stays off.
 
 ## Controls
@@ -134,6 +136,6 @@ Keys:
 
 ## Licence
 
-GPL-2.0-only. See [LICENSE](LICENSE).
+GPL-2.0-only. See [LICENSE](LICENSE). The board design in `pmod/` has its own licence, CERN-OHL-P-2.0. See [pmod/LICENSE](pmod/LICENSE).
 
 The font is the first 128 glyphs of `lib/fonts/font_8x16.c` from the Linux kernel, which is GPL-2.0.
